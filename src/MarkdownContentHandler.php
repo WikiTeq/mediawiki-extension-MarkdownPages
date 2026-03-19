@@ -177,6 +177,11 @@ class MarkdownContentHandler extends TextContentHandler {
 			}
 			// Otherwise, render the image with MediaWiki, and then replace the
 			// `Image` node with our own `MWPreprocessedInline` type.
+			// This does *not* present an opportunity for escaping from markdown
+			// and using normal wikitext, since any `]` or `<` in the $url will
+			// have been encoded by the CommonMark parsing. `{` within a page
+			// name doesn't change anything. See the tests at
+			// tests/phpunit/integration/parser/file_escape.txt to confirm.
 			$mwParsedImageOut = $mwParser->parse(
 				'[[File:' . $url . ']]',
 				$cpoParams->getPage(),
