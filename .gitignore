@@ -3,3 +3,5 @@
 /composer.lock
 # Ignore NPM-generated files, but keep the lock file
 /node_modules/
+# Code coverage
+/coverage
