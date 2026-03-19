@@ -226,7 +226,7 @@ class MarkdownContentHandler extends TextContentHandler {
 				// Skip unsafe links since the renderer will skip those too; use
 				// same implementation as the renderer does, see the
 				// ...\Extension\CommonMark\Renderer\Inline\LinkRenderer::render()
-				// implementation as of version 2.7.1
+				// implementation as of version 2.8.2
 				if ( RegexHelper::isLinkPotentiallyUnsafe( $originalUrl ) ) {
 					continue;
 				}
