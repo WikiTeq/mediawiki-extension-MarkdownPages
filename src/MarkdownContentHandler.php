@@ -177,6 +177,11 @@ class MarkdownContentHandler extends TextContentHandler {
 			}
 			// Otherwise, render the image with MediaWiki, and then replace the
 			// `Image` node with our own `MWPreprocessedInline` type.
+			// This does *not* present an opportunity for escaping from markdown
+			// and using normal wikitext, since any `]` or `<` in the $url will
+			// have been encoded by the CommonMark parsing. `{` within a page
+			// name doesn't change anything. See the tests at
+			// tests/phpunit/integration/parser/file_escape.txt to confirm.
 			$mwParsedImageOut = $mwParser->parse(
 				'[[File:' . $url . ']]',
 				$cpoParams->getPage(),
@@ -221,7 +226,7 @@ class MarkdownContentHandler extends TextContentHandler {
 				// Skip unsafe links since the renderer will skip those too; use
 				// same implementation as the renderer does, see the
 				// ...\Extension\CommonMark\Renderer\Inline\LinkRenderer::render()
-				// implementation as of version 2.7.1
+				// implementation as of version 2.8.2
 				if ( RegexHelper::isLinkPotentiallyUnsafe( $originalUrl ) ) {
 					continue;
 				}

@@ -1,0 +1,26 @@
+Testing that bad file names do not allow escaping into wikitext parsing:
+
+![Existing file](example.jpg)
+
+![With braces](example.jpg]]Hello[[)
+
+![With curly](example_{{NAMESPACE:Template:Main Page}}.jpg)
+
+![With tags](example_<code>test</code>.jpg)
+
+![Space](example 2.jpg)
+
+![Underscore](example_2.jpg)
+----------
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p>Testing that bad file names do not allow escaping into wikitext parsing:</p>
+<p><span class="mw-default-size" typeof="mw:File"><a href="/wiki/File:Example.jpg" class="mw-file-description"><img src="/images/a/a9/Example.jpg" decoding="async" width="172" height="178" class="mw-file-element" /></a></span></p>
+<p>[[File:example.jpg%5D%5DHello%5B%5B]]</p>
+<p>![With curly](example_{{NAMESPACE:Template:Main Page}}.jpg)</p>
+<p>[[File:example_%3Ccode%3Etest%3C/code%3E.jpg]]</p>
+<p>![Space](example 2.jpg)</p>
+<p><span class="mw-default-size" typeof="mw:Error mw:File"><a href="/index.php?title=Special:Upload&amp;wpDestFile=Example_2.jpg" class="new" title="File:Example 2.jpg"><span class="mw-file-element mw-broken-media">File:Example 2.jpg</span></a></span></p>
+</div>
+----------
+[category] link=14:Pages_with_broken_file_links sort=''
+[image] link=6:Example.jpg
+[image] link=6:Example_2.jpg
